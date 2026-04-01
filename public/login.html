@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Student Login - Rhythm Academy</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background: #fafdff; font-family: 'Poppins', sans-serif; color:#283846;}
+        .navbar { background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%); }
+        .navbar-brand { font-weight: bold; font-size: 2rem; color: #fff; }
+        .nav-link { color: #fff !important; font-weight:500; letter-spacing: .7px;}
+        .nav-link.active, .nav-link:hover { color: #f8e7ee !important;}
+
+        .login-page-container {
+            min-height: 75vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* Gradient overlay first, then image */
+            background-image:
+              linear-gradient(180deg, rgba(24,90,157,0.18), rgba(67,206,162,0.14)),
+              url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHJEtCjMPUxLxNZ_Mf2QBWhdjSeKDtcmAXrA&s'); /* replace with your image path */
+            background-size: cover;      /* fill neatly without stretching */
+            background-position: center; /* keep focal point centered */
+            background-repeat: no-repeat;
+            margin:8px auto 50px;
+            margin-bottom: 1.2px;
+            border-radius: 12px;
+        }
+        .login-card {
+            background: #fff; border-radius: 24px; box-shadow: 0 10px 38px rgba(51,104,145,0.12);
+            max-width: 420px; width: 97%; margin: 0 auto; padding: 2.5rem 2rem 2rem 2rem;
+            transition: transform 0.17s cubic-bezier(.48,1.71,.36,.95), box-shadow 0.23s;
+        }
+        .login-card:hover, .login-card:focus-within {
+            transform: scale(1.03) translateY(-2px);
+            box-shadow: 0 14px 45px rgba(34, 100, 190, .16), 0 6px 16px rgba(34, 196, 164, .08);
+            background: linear-gradient(114deg, #f5fafc 80%, #e0f7f7 100%);
+        }
+        .card-title { color:#2e5a99; text-align:center; margin-bottom:0.6rem;}
+        .card-subtitle { font-size:1.09em; color:#6d8da2; text-align:center; margin-bottom:1.1rem;}
+        .registration-form { display: flex; flex-direction: column; gap: 18px; }
+        .input-field {
+            padding:13px; border: 1.5px solid #d3e5ef; border-radius:8px; font-size:1.07em; background: #fafcfe;
+            transition: border-color .19s, box-shadow .18s;
+        }
+        .input-field:focus { border-color:#43cea2; box-shadow: 0 0 8px rgba(34,100,190,.10);}
+        .btn-primary.submit-btn {
+            background: linear-gradient(90deg, #185a9d, #43cea2); border:none;
+            border-radius: 40px; font-weight: 600; font-size:1.08em; padding:11px 0; box-shadow:0 2px 10px #43cea237;
+            transition: background 0.13s, box-shadow 0.12s;
+        }
+        .btn-primary.submit-btn:hover, .btn-primary.submit-btn:focus {
+            background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+            color:#fff;
+            box-shadow: 0 4px 16px #185a9d29;
+        }
+        .forgot-password-link { text-align:right; font-size:0.96em;}
+        .forgot-password-link a { color:#185a9d; }
+        .forgot-password-link a:hover { color:#11998e;}
+        .login-prompt { text-align:center; color:#719791; margin-top:10px; }
+        .login-link { color: #185a9d; font-weight:600; }
+        .login-link:hover { color: #11998e; }
+        .main-footer {
+            background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+            color: #d1ffe6; text-align: center; border-radius: 24px 24px 0 0;
+            padding: 18px 0; font-size: 1em; margin-top: 9px;
+        }
+        .main-footer a { color: #fff4; margin:0 8px; font-weight: 500;}
+        .main-footer a:hover { color: #b9ffe6;}
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">Rhythm Academy</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">Registration</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./login.html">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./admin.html">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="login-page-container">
+        <section class="login-card">
+            <h2 class="card-title">Student Login</h2>
+            <p class="card-subtitle">Access your dashboard, profile, and enrolled course details.</p>
+            <form id="loginForm" class="registration-form">
+                <input class="input-field" type="text" id="identifier" placeholder="Username or Email" required>
+                <input class="input-field" type="password" id="password" placeholder="Password" required>
+                <button class="btn-primary submit-btn" type="submit">Log In Securely</button>
+               <!---- <p class="forgot-password-link">
+                    <a href="#">Forgot Password?</a>
+                </p>-->
+            </form>
+            <div class="login-prompt">
+                New student? <a href="./index.html" class="login-link">Register for a course here.</a>
+            </div>
+        </section>
+    </div>
+
+    <footer class="main-footer">
+        <p>© 2025 Rhythm Academy · All rights reserved · Passion. Precision. Performance.</p>
+        <div>
+            <a href="index.html">Register</a> |
+            <a href="login.html">Student Login</a> |
+            <a href="admin.html">Admin Portal</a>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>

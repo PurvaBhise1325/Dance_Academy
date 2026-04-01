@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Rhythm Academy | Registration</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-gradient: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+            --brand-gradient-dark: linear-gradient(90deg, #265573 0%, #204060 80%);
+            --section-bg: #fafdff;
+            --form-bg: #fff;
+            --box-shadow: 0 12px 40px rgba(51,104,145,0.08);
+        }
+        html, body { font-family: 'Poppins', sans-serif; background: var(--section-bg); color: #283846; }
+
+        /* Navbar */
+        .navbar {
+            background: var(--brand-gradient);
+            box-shadow: 0 4px 22px rgba(67,206,162,0.10);
+        }
+        .navbar-brand {
+            font-weight: bold; font-size: 2rem; color: #fff; letter-spacing: 1px;
+        }
+        .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            letter-spacing: 0.7px;
+            transition: color 0.2s;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #f8e7ee !important;
+            text-shadow: 0 1px 12px rgba(34,100,190, 0.10);
+        }
+        /* Hero */
+        .hero-section {
+            background: linear-gradient(120deg, #43cea2 0%, #185a9d 100%);
+            color: #fff;
+            padding: 56px 0 40px 0;
+            border-radius: 5px;
+            box-shadow: 0 8px 32px rgba(51,104,145,0.13);
+            text-align: center;
+            margin: 3px;
+        }
+        .hero-section h1 { font-weight: 700; font-size: 2.3rem; letter-spacing: 2px; }
+        .hero-section p { font-size: 1.13rem; margin: 18px auto 28px auto; max-width: 600px; line-height: 1.6;}
+        .hero-section .btn-main {
+            padding: 12px 38px;
+            font-size: 1.08em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border-radius: 40px;
+            background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%);
+            color: #fff;
+            border: none;
+            box-shadow: 0 4px 18px rgba(49, 140, 110, .10);
+            transition: transform 0.13s, box-shadow 0.1s;
+        }
+        .hero-section .btn-main:hover, .hero-section .btn-main:focus {
+            background: linear-gradient(90deg, #38ef7d 0%, #11998e 100%);
+            transform: translateY(-2px) scale(1.05);
+            color: #fff;
+            box-shadow: 0 7px 24px rgba(67,206,162,0.17);
+        }
+
+        /* Animation only for lower blocks */
+        .with-animation {
+            transition: 
+              transform 0.18s cubic-bezier(.48,1.71,.36,.95), 
+              box-shadow 0.24s cubic-bezier(.48,1.71,.36,.95), 
+              background 0.18s;
+            will-change: transform, box-shadow, background;
+        }
+        .with-animation:hover, .with-animation:focus-within {
+            transform: scale(1.04) translateY(-4px) rotate(-1deg);
+            box-shadow: 0 18px 54px rgba(34, 100, 190, .13), 0 5px 12px rgba(34, 196, 164, .13);
+            background: linear-gradient(114deg, #f3fefc 60%, #e2faf9 100%);
+        }
+        .with-animation:active {
+            transform: scale(0.98) translateY(1.5px) rotate(.7deg);
+            box-shadow: 0 8px 30px rgba(49,206,162,0.13);
+            background: #43cea2;
+        }
+        /* Registration Form */
+        .reg-section {
+            background: var(--form-bg);
+            border-radius: 24px;
+            margin: 56px auto 32px auto;
+            max-width: 600px;
+            width: 100%;
+            padding: 25px 28px;
+            box-shadow: var(--box-shadow);
+        }
+        .reg-section h2 {
+            color: #185a9d;
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .form-label { font-weight: 500; margin-bottom: 6px; }
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1.5px solid #d3e5ef;
+            min-height: 46px;
+            font-size: 1.11em;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #43cea2;
+            box-shadow: 0 0 11px rgba(34,100,190,0.12);
+        }
+        .btn-submit {
+            background: linear-gradient(90deg, #185a9d 60%, #43cea2 100%);
+            border: none;
+            color: #fff;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1.08em;
+            padding: 11px 28px;
+            margin-top: 10px;
+            box-shadow: 0 2px 10px #43cea237;
+            transition: background 0.12s, box-shadow 0.13s;
+        }
+        .btn-submit:hover, .btn-submit:focus {
+            background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+            color: #fff;
+            box-shadow: 0 4px 16px #185a9d26;
+        }
+        .login-link, .login-link:visited { color: #185a9d; text-decoration: underline; font-weight: 500;}
+        .login-link:hover { color: #11998e; }
+
+        /* Features Section */
+        .features-section {
+            background: linear-gradient(110deg, #80d8bc 70%, #47cbc9a6 100%);
+            border-radius: 30px;
+            margin: 36px auto 36px auto;
+            max-width: 900px;
+            box-shadow: 0 4px 24px #19bbad1a;
+            padding: 34px 0;
+        }
+        .features-section h2 { font-weight: bold; color: #19577a; margin-bottom: 26px;}
+        .feature-list { gap: 28px; }
+        .feature-item {
+            background: #f7faff;
+            border-radius: 18px;
+            box-shadow: 0 2px 10px #56e6d32d;
+            padding: 22px 20px;
+            font-size: 1.09em;
+            font-weight: 500;
+            color: #276168;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 170px;
+            margin-bottom: 14px;
+            cursor:pointer;
+        }
+        .feature-icon {
+            font-size: 1.7rem;
+            background: linear-gradient(90deg,#43cea2,#185a9d);
+            color:#fff;
+            border-radius: 50%;
+            width: 40px; height:40px;
+            display: inline-flex; align-items: center; justify-content:center;
+        }
+
+        /* Footer */
+        .main-footer {
+            background: var(--brand-gradient);
+            color: #d1ffe6;
+            text-align: center;
+            border-radius: 24px 24px 0 0;
+            margin-top: 30px;
+            padding: 18px 0;
+            font-size: 1em;
+        }
+        .main-footer a { color: #fff4; margin:0 8px; font-weight: 500;}
+        .main-footer a:hover { color:white;}
+
+        @media (max-width: 900px) {
+            .reg-section { padding: 30px 10px; }
+            .features-section, .main-footer { border-radius: 18px;}
+        }
+        @media (max-width: 700px) {
+            .hero-section { min-height: 140px; border-radius: 0 0 14px 14px;}
+            .hero-section h1 { font-size: 1.65rem;}
+            .feature-list { flex-direction: column !important; align-items: center;}
+            .features-section { padding: 15px 0;}
+            .reg-section {margin-top:18px;}
+        }
+        .register-row-bleed{
+  position: relative;
+  --bs-gutter-x: 0;           /* neutralize negative gutters to avoid visual clips */
+  padding-top: 28px;          /* breathing room so the image shows above/below the card */
+  padding-bottom: 28px;
+  z-index: 0;
+}
+.register-row-bleed::before{
+  /* Full-bleed background behind the row */
+  content:""; position:absolute; z-index:-1; top:0; bottom:0;
+  left: calc((100vw - 100%) / -2); right: calc((100vw - 100%) / -2);
+
+  /* Gradient overlay first, then responsive image-set */
+  background-image:
+    linear-gradient(180deg, rgba(24,90,157,0.18), rgba(67,206,162,0.14)),
+    image-set(
+      url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr7CLfc_QNi9lOsPKVsXQi2ebhhXK7gVncDA&s') 1x,
+      url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr7CLfc_QNi9lOsPKVsXQi2ebhhXK7gVncDA&s') 2x,
+      url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr7CLfc_QNi9lOsPKVsXQi2ebhhXK7gVncDA&s') 3x
+    );
+  background-size: cover;           /* fit neatly across viewports */  /* web:278 */
+  background-position: center;      /* keep focal point centered */     /* web:279 */
+  background-repeat: no-repeat;     /* avoid tiling */                  /* web:277 */
+border-radius: 45px;
+margin: 10px}
+
+
+
+/* Optional: parallax on large screens (may not work on iOS) */
+@media (min-width: 992px){
+  .register-row-bleed::before{ background-attachment: scroll; }
+}
+
+
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="#">Rhythm Academy</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+          <ul class="navbar-nav mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="./index.html">Registration</a></li>
+            <li class="nav-item"><a class="nav-link" href="./login.html">Login</a></li>
+            <li class="nav-item"><a class="nav-link" href="./admin.html">Admin</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Hero -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="mb-3">Find the Rhythm Within</h1>
+            <p>
+                Unlock grace, groove, and confidence with top mentors across classical and contemporary styles.<br>Your stage awaits!
+            </p>
+            <a href="#registerForm" class="btn-main">Register Now</a>
+        </div>
+    </section>
+    
+    <!-- Registration and Features ROWS - separated, responsive, no overlap! -->
+    <div class="container">
+        <div class="row register-row-bleed justify-content-center gx-5">
+            <div class="col-lg-7 col-md-10 col-12">
+                <section class="reg-section with-animation mb-4 mt-4" id="registerForm">
+                    <h2>Register for a Course</h2>
+                    <form id="registerFormInner" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label">Full Name</label>
+                            <input class="form-control" type="text" id="name" placeholder="Full Name" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="username" class="form-label">Username</label>
+                            <input class="form-control" type="text" id="username" placeholder="Username" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email</label>
+                            <input class="form-control" type="email" id="email" placeholder="Email" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label">Phone</label>
+                            <input class="form-control" type="tel" id="phone" placeholder="10-Digit Number" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="course" class="form-label">Select Course</label>
+                            <select id="course" class="form-select" required>
+                                <option value="" disabled selected>Select Your Course</option>
+                                <option value="Kathak">Kathak</option>
+                                <option value="Hip Hop">Hip Hop</option>
+                                <option value="Indian Classical">Indian Classical</option>
+                                <option value="Ballet">Ballet</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="password" class="form-label">Create Password</label>
+                            <input class="form-control" type="password" id="password" placeholder="Create Password" required>
+                        </div>
+                        <div class="col-12 d-grid mt-2">
+                            <button class="btn-submit" type="submit">Complete Registration</button>
+                        </div>
+                        <div class="col-12 mt-2 text-center text-muted" style="font-size:0.97em;">
+                            Already registered?
+                            <a href="./login.html" class="login-link">Login here</a> to view your profile and enrolled courses.
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+        <!-- Features -->
+        <div class="row justify-content-center">
+            <div class="col-lg-9 col-md-11 col-12">
+                <section class="features-section px-2 px-md-4 mb-4">
+                    <h2 class="mb-4 text-center">Why Choose Rhythm Academy?</h2>
+                    <div class="d-flex feature-list flex-row flex-wrap justify-content-center">
+                        <div class="feature-item with-animation">
+                            <span class="feature-icon">🌟</span>
+                            <span>Expert Mentors: Learn from industry-leading professionals.</span>
+                        </div>
+                        <div class="feature-item with-animation">
+                            <span class="feature-icon">👯‍♀</span>
+                            <span>Supportive Community: Grow with a vibrant, welcoming peer group.</span>
+                        </div>
+                        <div class="feature-item with-animation">
+                            <span class="feature-icon">🏅</span>
+                            <span>Stage-Ready Training: Focused on performance and confidence.</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p class="mb-1">© 2025 Rhythm Academy · All rights reserved · Passion. Precision. Performance.</p>
+        <div>
+            <a href="index.html">Register</a> |
+            <a href="login.html">Student Login</a> |
+            <a href="admin.html">Admin Portal</a>
+        </div>
+    </footer>
+    <!-- Bootstrap JS bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>

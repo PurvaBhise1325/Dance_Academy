@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Dashboard - Rhythm Academy</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { background: #fafdff; font-family: 'Poppins', sans-serif; color:#283846;}
+    .navbar { background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);border-radius: 8px; }
+    .navbar-brand { font-weight: bold; font-size: 2rem; color: #fff;}
+    .nav-link { color:#fff !important; font-weight:500;}
+    .nav-link.active, .nav-link:hover { color: #f8e7ee !important;}
+    
+    /* Full-width image band between navbar and footer */
+    .dash-band{
+      /* Gradient overlay first so it sits above the photo */
+      background-image:
+        linear-gradient(180deg, rgba(24,90,157,0.18), rgba(67,206,162,0.14)),
+        url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtJDTlqq2yx7YX4kqVQbtED_IaxKGAfJ9kFg&s'); /* update path to your image */
+      background-size: cover;      /* fill neatly across viewports */
+      background-position: center; /* keep focal point centered */
+      background-repeat: no-repeat;/* avoid tiling */
+      padding: 40px 0;  
+      margin: 5px;  
+      border-radius: 8px;         /* lets the image show above/below card */
+    }
+    .dashboard-card {
+      background: #fff; 
+      border-radius: 24px; 
+      box-shadow: 0 10px 34px rgba(51,104,145,0.10);
+      max-width: 620px; width: 100%;
+      margin: 48px auto 40px auto;
+      padding: 2.2rem 2rem 2rem 2rem;
+      transition: box-shadow .22s;
+    }
+    .dashboard-card h3 {
+      color: #185a9d; font-size: 1.45rem; font-weight: bold; text-align: left; margin-bottom:70px;;
+    }
+    .table-wrap { overflow-x:auto; margin-bottom:1rem;}
+    table { width:100%; border-collapse:collapse;}
+    th, td {padding:11px; border:1px solid #e8ecf3; font-size:1em;}
+    th { background:linear-gradient(90deg,#43cea2 .1%,#eaf9f7 100%); color:#255268;}
+    tr:nth-child(even){background:#f7fafb;}
+    .btn-main {
+      background: linear-gradient(90deg, #185a9d 60%, #43cea2 100%);
+      border: none; color: #fff; border-radius: 40px; font-weight: 600; font-size: 1.09em;
+      padding: 9px 29px; box-shadow: 0 2px 10px #43cea237; margin-top:10px;
+      transition: background 0.12s, box-shadow 0.11s;
+    }
+    .btn-main:hover, .btn-main:focus {
+      background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+      box-shadow: 0 4px 16px #185a9d26;
+    }
+    .main-footer {
+      background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+      color: #d1ffe6;
+      text-align: center;
+      border-radius:8px;
+      padding: 18px 0; font-size: 1em; margin-bottom:12px;
+    }
+    .main-footer a { color: #fff4; margin:0 8px; font-weight: 500;}
+    .main-footer a:hover { color: #b9ffe6;}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">Rhythm Academy</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="./index.html">Registration</a></li>
+        <li class="nav-item"><a class="nav-link" href="./login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="./admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<section class="dash-band">
+<div class="container">
+  <section class="dashboard-card">
+    <h3>Your Enrollment</h3>
+    <div id="studentInfo" class="table-wrap"></div>
+    <button class="btn-main" id="logoutBtn" style="margin-top:14px;">Logout</button>
+  </section>
+</div>
+</section>
+<footer class="main-footer">
+  <p>© 2025 Rhythm Academy · All rights reserved.</p>
+  <div>
+    <a href="index.html">Register</a> |
+    <a href="login.html">Student Login</a> |
+    <a href="admin.html">Admin Portal</a>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="./js/student.js"></script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin - Rhythm Academy</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-gradient: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+      --section-bg: #fafdff;
+      --form-bg: #fff;
+      --box-shadow: 0 8px 40px rgba(67,206,162,.08);
+    }
+    html, body { font-family: 'Poppins', sans-serif; background: var(--section-bg); color: #283846; }
+    .navbar { background: var(--brand-gradient); box-shadow: 0 4px 22px rgba(67,206,162,0.10); }
+    .navbar-brand { font-weight:bold; font-size:2rem; color:#fff; letter-spacing:1px; }
+    .nav-link { color:#fff !important; font-weight:500; transition: color .2s; }
+    .nav-link.active, .nav-link:hover { color: #feeaf1 !important; }
+
+    /* Login card */
+    .admin-card {
+      background: var(--form-bg); border-radius: 22px; box-shadow: var(--box-shadow);
+      padding: 36px 28px 32px; margin: 42px auto 30px; max-width: 525px; width: 100%;
+      transition: transform .18s cubic-bezier(.48,1.71,.36,.95), box-shadow .24s, background .18s; cursor: pointer;
+    }
+    .admin-card:hover, .admin-card:focus-within {
+      transform: scale(1.025) translateY(-3px);
+      box-shadow: 0 22px 58px rgba(34,100,190,.12), 0 8px 22px rgba(34,196,164,.10);
+      background: linear-gradient(114deg, #f3fefc 60%, #e2faf9 100%);
+    }
+    .admin-card h3 { color: #185a9d; font-size: 1.5rem; font-weight: 700; text-align: center; margin-bottom: 14px; }
+    .form-control { border-radius: 8px; border: 1.5px solid #d3e5ef; min-height: 44px; font-size:1.08em; margin-bottom: 14px; }
+    .form-control:focus { border-color: #43cea2; box-shadow: 0 0 8px rgba(34,100,190,0.11); }
+    .btn-main {
+      background: linear-gradient(90deg, #185a9d 60%, #43cea2 100%);
+      border: none; color: #fff; border-radius: 40px; font-weight: 600; font-size: 1.11em;
+      padding: 11px 28px; box-shadow: 0 2px 10px #43cea237;
+    }
+    .btn-main:hover, .btn-main:focus { background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%); box-shadow: 0 4px 16px #185a9d26; }
+    .info { color: #719791; margin-top: 7px; text-align:center; font-size: 1em; }
+
+    /* Dashboard */
+    .dashboard-card { background: var(--form-bg); border-radius: 22px; box-shadow: var(--box-shadow); padding: 1.4rem; margin: 24px auto 24px auto; width:100%; }
+    .dashboard-card h3 {color:#185a9d; font-weight:bold; text-align:left;}
+
+    /* Course cards row */
+    .course-card{ border-radius:18px; overflow:hidden; box-shadow:0 8px 26px rgba(24,90,157,.08); transition:transform .16s ease, box-shadow .2s ease; cursor:pointer; background:#fff; }
+    .course-card:hover{ transform:translateY(-4px); box-shadow:0 14px 36px rgba(24,90,157,.16); }
+    .course-head{ background:linear-gradient(90deg,#43cea2 0%,#185a9d 100%); color:#fff; padding:12px 16px; font-weight:700; letter-spacing:.3px; }
+    .course-body{ padding:14px 16px; }
+    .course-count{ font-size:1.6rem; font-weight:800; color:#185a9d; }
+    .course-note{ color:#58727a; font-size:.92rem; }
+
+    /* Students table */
+    /*.table-wrap{overflow-x:auto;}*/
+    table {width:100%; border-collapse:collapse; margin-top:8px;}
+    th, td{padding:11px;border:1px solid #e3e6e8;font-size:1em;text-align:left;vertical-align:middle;}
+    th{background:linear-gradient(90deg,#43cea2 .1%,#eaf9f7 100%);color:#255268;}
+    tr:nth-child(even){background:#f4f7f8;}
+    .input{width:100%;padding:8px 10px;border:1.5px solid #d3e5ef;border-radius:8px;background:#fff;}
+    .sel{width:100%;padding:8px 10px;border:1.5px solid #d3e5ef;border-radius:8px;background:#fff;}
+    .action-btn {padding: 6px 14px; border: none; border-radius: 22px; font-size: 0.95em; font-weight:600;margin-bottom: 2.8px; }
+    .action-btn.save { background: linear-gradient(90deg,#185a9d 70%,#43cea2 100%); color: #fff;}
+    .action-btn.delete { background: #e7546f; color: #fff;}
+    .action-btn.save:hover {background: linear-gradient(90deg,#43cea2 0%,#185a9d 100%);}
+    .action-btn.delete:hover {background: #c81e40;}
+
+    /* Footer */
+    .main-footer { background: var(--brand-gradient); color: #d1ffe6; text-align: center; border-radius: 24px 24px 0 0; margin:2px auto 0px; padding: 18px 0; font-size: 1em; }
+    .main-footer a { color: #fff4; margin:0 8px ; font-weight: 500; }
+    .main-footer a:hover { color: #c6fff5; }
+
+    @media (max-width: 991px) { .dashboard-card { padding: 1rem; } }
+    @media (max-width: 700px)  { .admin-card, .dashboard-card { margin:18px 0; } }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">Rhythm Academy</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="./index.html">Registration</a></li>
+        <li class="nav-item"><a class="nav-link" href="./login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link active" href="./admin.html">Admin</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Admin Login -->
+<div class="container">
+  <section class="admin-card" id="adminLoginCard" tabindex="0">
+    <h3>Admin Login</h3>
+    <form id="adminLoginForm">
+      <input class="form-control" type="text" id="adminUsername" placeholder="Admin Username" required>
+      <input class="form-control" type="password" id="adminPassword" placeholder="Password" required>
+      <button class="btn-main w-100" type="submit">Login</button>
+    </form>
+    <div class="info">After login, view course enrollments and manage students below.</div>
+  </section>
+
+  <!-- Admin Dashboard -->
+  <section class="dashboard-card" id="adminDashboard" style="display:none;" tabindex="0">
+    <h3 class="mb-3">Registrations</h3>
+
+    <!-- Four course cards with enrolled counts -->
+    <div class="row g-3 mb-3" id="courseCardsRow">
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="course-card h-100" data-course="Kathak" role="button" aria-label="Filter Kathak">
+          <div class="course-head"> Kathak</div>
+          <div class="course-body">
+            <div class="course-count" id="countKathak">0</div>
+            <div class="course-note">students enrolled</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="course-card h-100" data-course="Hip Hop" role="button" aria-label="Filter Hip Hop">
+          <div class="course-head"> Hip Hop</div>
+          <div class="course-body">
+            <div class="course-count" id="countHipHop">0</div>
+            <div class="course-note">students enrolled</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="course-card h-100" data-course="Indian Classical" role="button" aria-label="Filter Indian Classical">
+          <div class="course-head"> Indian Classical</div>
+          <div class="course-body">
+            <div class="course-count" id="countIndianClassical">0</div>
+            <div class="course-note">students enrolled</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="course-card h-100" data-course="Ballet" role="button" aria-label="Filter Ballet">
+          <div class="course-head">Ballet</div>
+          <div class="course-body">
+            <div class="course-count" id="countBallet">0</div>
+            <div class="course-note">students enrolled</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Students table -->
+    <div class="table-wrap">
+      <table id="studentsTable">
+        <thead>
+          <tr>
+            <th style="min-width:160px">Name</th>
+            <th>Username</th>
+            <th style="min-width:200px">Email</th>
+            <th style="min-width:150px">Phone</th>
+            <th style="min-width:160px">Course</th>
+            <th style="min-width:190px">Registered</th>
+            <th style="min-width:100px">Actions</th>
+          </tr>
+        </thead>
+        <tbody><!-- rows --></tbody>
+      </table>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="d-flex justify-content-end gap-2 mt-2">
+      
+      <button id="refreshBtn" class="btn btn-outline-primary btn-sm">Refresh</button>
+      <button id="logoutBtn" class="btn btn-outline-danger btn-sm">Logout</button>
+    </div>
+  </section>
+</div>
+
+<footer class="main-footer">
+  <p class="mb-1">© 2025 Dance Academy · All rights reserved.</p>
+  <div>
+    <a href="index.html">Register</a> |
+    <a href="login.html">Student Login</a> |
+    <a href="admin.html">Admin</a>
+  </div>
+</footer>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Inline admin logic (no admin.js needed) -->
+<script>
+  // Shortcuts
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+  function showDashboard(){ $('#adminLoginCard').style.display='none'; $('#adminDashboard').style.display='block'; }
+  function showLogin(){ $('#adminDashboard').style.display='none'; $('#adminLoginCard').style.display='block'; }
+
+  // Row template
+  function rowTpl(s){
+    return `
+      <tr data-id="${s.id}">
+        <td><input class="input" value="${s.name||''}"/></td>
+        <td>${s.username||''}</td>
+        <td><input class="input" value="${s.email||''}"/></td>
+        <td><input class="input" value="${s.phone||''}"/></td>
+        <td>
+          <select class="sel">
+            <option ${s.course==='Kathak'?'selected':''}>Kathak</option>
+            <option ${s.course==='Hip Hop'?'selected':''}>Hip Hop</option>
+            <option ${s.course==='Indian Classical'?'selected':''}>Indian Classical</option>
+            <option ${s.course==='Ballet'?'selected':''}>Ballet</option>
+          </select>
+        </td>
+        <td>${s.created_at ? new Date(s.created_at).toLocaleString() : '-'}</td>
+        <td>
+          <button class="action-btn save">Save</button>
+          <button class="action-btn delete">Delete</button>
+        </td>
+      </tr>
+    `;
+  }
+
+  // Stats -> counts
+  async function refreshStats(){
+    const res = await fetch('/api/admin/stats', { credentials: 'include' });
+    if(!res.ok) throw new Error('stats');
+    const stats = await res.json();
+    const map = { 'Kathak':0,'Hip Hop':0,'Indian Classical':0,'Ballet':0 };
+    (stats||[]).forEach(s => { if(map.hasOwnProperty(s.course)) map[s.course] = s.count; });
+    $('#countKathak').textContent = map['Kathak'];
+    $('#countHipHop').textContent = map['Hip Hop'];
+    $('#countIndianClassical').textContent = map['Indian Classical'];
+    $('#countBallet').textContent = map['Ballet'];
+  }
+
+  // Students table
+  async function refreshStudents(){
+    const res = await fetch('/api/admin/students', { credentials: 'include' });
+    if(!res.ok) throw new Error('students');
+    const data = await res.json();
+    const tbody = $('#studentsTable tbody');
+    tbody.innerHTML = data.map(rowTpl).join('');
+
+    // Save handlers
+    $$('.action-btn.save', tbody).forEach(btn=>{
+      btn.addEventListener('click', async (e)=>{
+        const tr = e.target.closest('tr'); const id = tr.getAttribute('data-id');
+        const tds = tr.querySelectorAll('td');
+        const payload = {
+          name: tds[0].querySelector('input').value.trim(),
+          email: tds[2].querySelector('input').value.trim(),
+          phone: tds[3].querySelector('input').value.trim(),
+          course: tds[4].querySelector('select').value
+        };
+        const r = await fetch(`/api/admin/students/${id}`, {
+          method:'PUT',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify(payload),
+          credentials:'include'
+        });
+        const out = await r.json().catch(()=> ({}));
+        if(r.ok){ await refreshStats(); alert('Saved'); } else { alert(out.error||'Save failed'); }
+      });
+    });
+
+    // Delete handlers
+    $$('.action-btn.delete', tbody).forEach(btn=>{
+      btn.addEventListener('click', async (e)=>{
+        if(!confirm('Delete this student?')) return;
+        const tr = e.target.closest('tr'); const id = tr.getAttribute('data-id');
+        const r = await fetch(`/api/admin/students/${id}`, { method:'DELETE', credentials:'include' });
+        const out = await r.json().catch(()=> ({}));
+        if(r.ok){ tr.remove(); await refreshStats(); } else { alert(out.error||'Delete failed'); }
+      });
+    });
+  }
+
+  // Course card filter
+  (function(){
+    const row = $('#courseCardsRow');
+    row.addEventListener('click', (e)=>{
+      const card = e.target.closest('.course-card');
+      if(!card) return;
+      const course = card.getAttribute('data-course');
+      const tbody = $('#studentsTable tbody');
+      if(!tbody) return;
+      [...tbody.rows].forEach(tr=>{
+        const c = tr.cells[4]?.textContent?.trim() || tr.cells[4]?.querySelector('select')?.value;
+        tr.style.display = (!course || c === course) ? '' : 'none';
+      });
+    });
+    $('#clearFilterBtn')?.addEventListener('click', ()=>{
+      const tbody = $('#studentsTable tbody');
+      if(!tbody) return;
+      [...tbody.rows].forEach(tr=> tr.style.display='');
+    });
+  })();
+
+  // Login submit
+  $('#adminLoginForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const payload = { username: $('#adminUsername').value.trim(), password: $('#adminPassword').value };
+    try{
+      const r = await fetch('/api/admin/login', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(payload),
+        credentials:'include'
+      });
+      const out = await r.json().catch(()=> ({}));
+      if(r.ok){
+        showDashboard();
+        await refreshStats();
+        await refreshStudents();
+      }else{
+        alert(out.error || 'Admin login failed');
+      }
+    }catch(err){
+      alert('Network error, please try again');
+    }
+  });
+
+  // Toolbar
+  $('#refreshBtn')?.addEventListener('click', async ()=>{
+    try{ await refreshStats(); await refreshStudents(); }catch(_){}
+  });
+  $('#logoutBtn')?.addEventListener('click', async ()=>{
+    try{ await fetch('/api/logout',{method:'POST',credentials:'include'}); }catch(_){}
+    showLogin();
+  });
+
+  // Initial: show login, then try session-based auto login by hitting stats
+  document.addEventListener('DOMContentLoaded', async ()=>{
+    showLogin();
+    try{
+      await refreshStats();
+      await refreshStudents();
+      showDashboard();
+    }catch(_){
+      showLogin();
+    }
+  });
+</script>
+</body>
+</html>
